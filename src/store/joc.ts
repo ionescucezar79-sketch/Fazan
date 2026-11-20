@@ -51,6 +51,9 @@ export interface Mesaj {
   tip: 'info' | 'eroare' | 'penalizare';
   text: string;
   id: number;
+  /** La inchidere: cuvantul (afisat cu terminatia evidentiata) si restul textului de dupa el. */
+  cuvant?: string;
+  dupa?: string;
 }
 
 export interface Anunt {
@@ -121,7 +124,12 @@ function textEveniment(e: Eveniment, joc: StareJoc): Mesaj | null {
   let text: string;
   if (e.motiv === 'inchidere') {
     const aInchis = joc.istoric.at(-1)?.jucatorId ?? '';
-    text = `${aInchis === EU ? 'Ai închis' : `${nume(aInchis)} a închis`} cu „${e.cuvant}”. ${cine} o literă.`;
+    const cuv = e.cuvant ?? '';
+    const t = cuv.slice(-2);
+    const inainte = `${aInchis === EU ? 'Ai închis' : `${nume(aInchis)} a închis`} cu `;
+    let dupa = ` — niciun cuvânt nu începe cu „${t.toUpperCase()}”. ${cine} o literă.`;
+    if (e.eliminat && !tu) dupa += ` ${nume(e.penalizatId)} a rămas fazan și se ridică.`;
+    return { ...msg('penalizare', inainte), cuvant: cuv, dupa };
   } else if (e.motiv === 'timeout') {
     text = tu ? 'Timpul a expirat. Primești o literă.' : `${nume(e.penalizatId)} n-a răspuns la timp și primește o literă.`;
   } else {

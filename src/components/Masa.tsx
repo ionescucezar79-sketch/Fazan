@@ -310,7 +310,13 @@ export default function Masa() {
       </div>
 
       <p className={`mesaj${mesaj ? ` mesaj--${mesaj.tip}` : ''}`} role="status" aria-live="polite" key={mesaj?.id}>
-        {mesaj?.text ?? '\u00a0'}
+        {mesaj?.cuvant ? (
+          <>
+            {mesaj.text}„<Cuvant cuvant={mesaj.cuvant} className="mesaj__cuvant" />”{mesaj.dupa}
+          </>
+        ) : (
+          mesaj?.text ?? '\u00a0'
+        )}
       </p>
 
       <form

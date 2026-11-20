@@ -287,6 +287,8 @@ input[type='text'] {
 .mesaj { margin: 0.25rem auto 0.35rem; min-height: 2.8em; text-align: center; color: var(--estompat); font-size: 0.9688rem; }
 .mesaj--eroare { color: var(--obraz-deschis); font-weight: 700; animation: tremur 280ms; }
 .mesaj--penalizare { color: var(--text); font-weight: 500; }
+.mesaj__cuvant { font-weight: 700; }
+.mesaj__cuvant .veriga { color: var(--ocru); font-size: 1.15em; text-decoration: underline; text-underline-offset: 0.15em; }
 @keyframes tremur { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
 
 .intrare {
